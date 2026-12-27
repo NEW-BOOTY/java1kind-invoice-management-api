@@ -1,0 +1,13 @@
+{
+  "domain_id": "invoice_management",
+  "output_dir": "/Volumes/INTELLECTUAL-PROPERTY/*Mini-api/products/invoice_management",
+  "source_lines": 404,
+  "content_hash": "ba0760224ae60d1e9a5368f63907e2d5c18063e42079a4cc135d6d4e274fd2c4",
+  "operations": 8,
+  "entities": 3,
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "status": "GENERATED",
+  "syntax_check": "PASS",
+  "manufacturing_duration_seconds": 1.37,
+  "manufactured_at": "2026-11-25T12:14:37.274773+00:00"
+}

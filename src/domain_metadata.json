@@ -1,0 +1,43 @@
+{
+  "domain_id": "invoice_management",
+  "version": "1.0.0",
+  "title": "Invoice Management API",
+  "business_purpose": "Create invoices with line items, tax, discounts, and partial payments. Track outstanding balances and enforce immutability on paid invoices.",
+  "operations": [
+    "create_invoice",
+    "add_line_item",
+    "calculate_totals",
+    "record_payment",
+    "get_invoice",
+    "send_invoice",
+    "cancel_invoice",
+    "list_invoices"
+  ],
+  "entities": [
+    "Invoice",
+    "LineItem",
+    "InvoicePayment"
+  ],
+  "business_invariants": [
+    "total = subtotal + tax_amount - discount_amount",
+    "tax_amount = subtotal * tax_rate_pct / 100",
+    "amount_due = total_amount - amount_paid (never negative)",
+    "line_total = quantity * unit_price",
+    "paid and cancelled invoices are immutable"
+  ],
+  "acceptance_criteria": [
+    "Create invoice -> status=draft",
+    "Add line item qty=2 price=50 -> line_total=100, subtotal=100",
+    "Calculate totals tax=10% -> tax=10, total=110",
+    "Record payment 50 -> amount_paid=50, status=partial",
+    "Record payment 60 -> fully paid, status=paid",
+    "Payment exceeding due -> PAYMENT_EXCEEDS_DUE",
+    "Add line to paid invoice -> INVOICE_TERMINAL"
+  ],
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "compiler_version": "1.0.0",
+  "content_hash": "ba0760224ae60d1e9a5368f63907e2d5c18063e42079a4cc135d6d4e274fd2c4",
+  "generated_at": "2026-11-25T12:14:35.914956+00:00",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}
